@@ -90,7 +90,7 @@
   <table>
     <tr>
       <td>
-        <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Jio7g&layout=compact&hide_border=true&title_color=C678DD&text_color=56B6C2&bg_color=0D1117" alt="Jio7g's Top Languages" />
+        <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=Jio7g&layout=compact&hide_border=true&title_color=C678DD&text_color=56B6C2&bg_color=0D1117" alt="Jio7g's Top Languages" />
       </td>
     </tr>
   </table>
