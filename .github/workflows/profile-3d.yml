@@ -1,0 +1,38 @@
+name: Generar gráfica 3D de contribuciones
+
+on:
+  schedule:
+    # Se ejecuta 15 minutos después de snake.yml para evitar conflictos al hacer push
+    - cron: "15 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar SVGs 3D
+        uses: yoshi389111/github-profile-3d-contrib@0.8.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: cjor-dev
+
+      - name: Mover SVG oscuro a assets/
+        run: |
+          mkdir -p assets
+          mv profile-3d-contrib/profile-night-rainbow.svg assets/profile-3d.svg
+          rm -rf profile-3d-contrib
+
+      - name: Guardar gráfica en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/profile-3d.svg
+          git diff --staged --quiet || git commit -m "chore: actualizar gráfica 3D"
+          git pull --rebase
+          git push
