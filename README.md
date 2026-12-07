@@ -72,7 +72,7 @@
 
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=cjor-dev&bg_color=0D1117&color=C678DD&line=E06C75&point=56B6C2&hide_border=true" alt="Contribution Graph" />
+  <img src="./assets/snake-dark.svg" alt="Contribution Graph" />
 </div>
 
 <br>
